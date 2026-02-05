@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Thegioididong.com - Điện thoại, Laptop, Phụ kiện, Đồng hồ chính hãng</title>
+</head>
+
+<body>
+    <section layout:fragment="content">
+        <!-- Main Banner Mockup -->
+        <div class="mb-4">
+            <img src="https://cdn.tgdd.vn/2024/02/banner/1200x300-1200x300.jpg" class="d-block w-100 rounded"
+                alt="Tet Sale" style="height: 300px; object-fit: cover; background-color: #ddd;">
+        </div>
+
+        <!-- Promo Section -->
+        <div class="d-flex justify-content-center mb-4 text-center">
+            <div class="bg-warning p-2 rounded w-100">
+                <h2 class="text-uppercase fw-bold m-0"><i class="bi bi-lightning-fill text-danger"></i> Khuyến mãi
+                    Online</h2>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-section mb-5">
+            <h3 class="mb-3">Sản phẩm nổi bật</h3>
+            <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3">
+                <div class="col" th:each="product : ${products}">
+                    <div class="product-card p-2 border position-relative">
+                        <div class="badge bg-danger position-absolute top-0 start-0 m-2">Giảm sốc</div>
+                        <!-- Placeholder Image -->
+                        <div class="text-center mb-2"
+                            style="height: 160px; display: flex; align-items: center; justify-content: center; background-color: #f9f9f9;">
+                            <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                        </div>
+
+                        <a th:href="@{/products}" class="text-decoration-none text-dark">
+                            <div class="card-body p-0">
+                                <h6 class="card-title text-truncate" th:text="${product.name}">Samsung Galaxy S24</h6>
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <span class="card-price"
+                                        th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '₫'">20.000.000₫</span>
+                                    <small class="text-decoration-line-through text-muted">-10%</small>
+                                </div>
+                                <div class="mb-2">
+                                    <i class="bi bi-star-fill text-warning small"></i>
+                                    <i class="bi bi-star-fill text-warning small"></i>
+                                    <i class="bi bi-star-fill text-warning small"></i>
+                                    <i class="bi bi-star-fill text-warning small"></i>
+                                    <i class="bi bi-star-fill text-secondary small"></i>
+                                    <small class="text-muted">(15)</small>
+                                </div>
+                            </div>
+                        </a>
+                        <button class="btn btn-buy btn-sm">Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+            <div th:if="${products.empty}" class="alert alert-warning text-center">
+                Chưa có sản phẩm nào để hiển thị.
+            </div>
+        </div>
+
+        <!-- Category Links Mockup -->
+        <div class="category-links mb-5">
+            <h4 class="mb-3">Danh mục gợi ý</h4>
+            <div class="d-flex flex-wrap gap-2">
+                <a th:each="cat : ${categories}" th:href="@{/categories}" class="btn btn-outline-secondary rounded-pill"
+                    th:text="${cat.name}">Điện thoại</a>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Danh sách sản phẩm</title>
+</head>
+
+<body>
+    <section layout:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Sản phẩm nổi bật</h1>
+            <a th:href="@{/products/add}" class="btn btn-primary">Thêm sản phẩm mới</a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col" th:each="product : ${products}">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-truncate" th:text="${product.name}">Tên sản phẩm</h5>
+                        <p class="card-text text-danger fw-bold"
+                            th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">Price
+                        </p>
+                        <p class="card-text text-truncate" th:text="${product.description}">Mô tả</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0">
+                        <div class="d-flex justify-content-between">
+                            <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-warning btn-sm">Sửa</a>
+                            <a th:href="@{/products/delete/{id}(id=${product.id})}" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col" th:if="${products.empty}">
+                <div class="alert alert-info">Chưa có sản phẩm nào.</div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

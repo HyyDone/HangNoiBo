@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Danh sách đơn hàng</title>
+</head>
+
+<body>
+    <section layout:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Quản lý đơn hàng</h1>
+            <a th:href="@{/orders/add}" class="btn btn-primary">Tạo đơn hàng mới</a>
+        </div>
+
+        <div class="table-responsive bg-white shadow-sm p-4 rounded">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Khách hàng</th>
+                        <th>Chi tiết</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td th:text="${order.id}">1</td>
+                        <td th:text="${order.customerName}">Nguyễn Văn A</td>
+                        <td>
+                            <a th:href="@{/orders/detail/{id}(id=${order.id})}"
+                                class="btn btn-info btn-sm text-white">Xem chi tiết</a>
+                        </td>
+                        <td>
+                            <a th:href="@{/orders/edit/{id}(id=${order.id})}" class="btn btn-warning btn-sm">Sửa</a>
+                            <a th:href="@{/orders/delete/{id}(id=${order.id})}" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${orders.empty}">
+                        <td colspan="4" class="text-center">Chưa có đơn hàng nào.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+
+</html>

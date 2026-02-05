@@ -1,0 +1,115 @@
+:root {
+    --tgdd-yellow: #fed701;
+    --tgdd-black: #000000;
+    --tgdd-gray: #f3f3f3;
+    --tgdd-red: #d0021b;
+    --tgdd-text: #333333;
+}
+
+body {
+    background-color: var(--tgdd-gray);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--tgdd-text);
+}
+
+/* Header */
+header.tgdd-header {
+    background-color: var(--tgdd-yellow);
+    padding: 10px 0;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    background-color: #000;
+    color: var(--tgdd-yellow);
+    font-weight: bold;
+    padding: 5px 10px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    border-radius: 5px;
+}
+
+.logo:hover {
+    color: var(--tgdd-yellow);
+}
+
+.search-form {
+    flex-grow: 1;
+    margin: 0 20px;
+    max-width: 600px;
+}
+
+.search-form input {
+    border-radius: 4px;
+    border: none;
+    padding: 8px 15px;
+    width: 100%;
+}
+
+.header-links a {
+    color: var(--tgdd-black);
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.header-links a:hover {
+    text-decoration: underline;
+}
+
+/* Navigation Bar (Sub-header) */
+.main-nav {
+    background-color: var(--tgdd-yellow);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.main-nav .nav-link {
+    color: var(--tgdd-black) !important;
+    padding: 10px 15px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.main-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Product Cards */
+.product-card {
+    background: #fff;
+    border-radius: 4px;
+    transition: transform 0.2s;
+    height: 100%;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.card-price {
+    color: var(--tgdd-red);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.btn-buy {
+    border: 1px solid var(--tgdd-red);
+    color: var(--tgdd-red);
+    background: #fff;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.btn-buy:hover {
+    background: var(--tgdd-red);
+    color: #fff;
+}

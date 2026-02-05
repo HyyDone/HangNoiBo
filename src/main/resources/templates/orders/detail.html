@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Chi tiết đơn hàng</title>
+</head>
+
+<body>
+    <section layout:fragment="content">
+        <h1 class="mb-4">Chi tiết đơn hàng #<span th:text="${order.id}"></span></h1>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-warning">
+                Thông tin khách hàng
+            </div>
+            <div class="card-body">
+                <h5 class="card-title" th:text="${order.customerName}">Tên Khách Hàng</h5>
+                <!-- Add other fields if Order has them -->
+            </div>
+        </div>
+
+        <h3 class="mb-3">Danh sách sản phẩm</h3>
+        <div class="table-responsive bg-white shadow-sm p-4 rounded">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="detail : ${order.orderDetails}">
+                        <td th:text="${detail.product.name}">Iphone 15</td>
+                        <td th:text="${detail.quantity}">1</td>
+                        <td th:text="${#numbers.formatDecimal(detail.product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                            20.000.000</td>
+                        <!-- Assuming simple calculation here or logic in getter -->
+                        <td
+                            th:text="${#numbers.formatDecimal(detail.quantity * detail.product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                            20.000.000</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(order.orderDetails)}">
+                        <td colspan="4" class="text-center">Không có sản phẩm trong đơn hàng này.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-3">
+            <a th:href="@{/orders}" class="btn btn-secondary">Quay lại danh sách</a>
+        </div>
+    </section>
+</body>
+
+</html>
