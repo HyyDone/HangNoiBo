@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Thanh toán</title>
+</head>
+
+<body>
+    <section layout:fragment="content">
+        <div class="container">
+            <h1 class="mb-4">
+                <i class="bi bi-credit-card"></i> Thanh toán đơn hàng
+            </h1>
+
+            <div th:if="${error}" class="alert alert-danger" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
+            </div>
+
+            <div class="row">
+                <!-- Form thông tin khách hàng -->
+                <div class="col-md-8">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                <i class="bi bi-person"></i> Thông tin khách hàng
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form th:action="@{/cart/checkout}" method="post">
+                                <div class="mb-3">
+                                    <label for="customerName" class="form-label">
+                                        <strong>Tên khách hàng <span class="text-danger">*</span></strong>
+                                    </label>
+                                    <input type="text" 
+                                           id="customerName" 
+                                           name="customerName" 
+                                           class="form-control form-control-lg" 
+                                           placeholder="Nhập tên khách hàng"
+                                           required
+                                           th:value="${customerName}">
+                                    <small class="form-text text-muted">Vui lòng nhập đầy đủ họ tên</small>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">
+                                        <strong>Số điện thoại <span class="text-danger">*</span></strong>
+                                    </label>
+                                    <input type="tel" 
+                                           id="phone" 
+                                           name="phone" 
+                                           class="form-control form-control-lg" 
+                                           placeholder="Nhập số điện thoại"
+                                           required
+                                           pattern="[0-9]{10,11}"
+                                           th:value="${phone}">
+                                    <small class="form-text text-muted">Ví dụ: 0901234567</small>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">
+                                        <strong>Email <span class="text-danger">*</span></strong>
+                                    </label>
+                                    <input type="email" 
+                                           id="email" 
+                                           name="email" 
+                                           class="form-control form-control-lg" 
+                                           placeholder="Nhập email"
+                                           required
+                                           th:value="${email}">
+                                    <small class="form-text text-muted">Ví dụ: example@email.com</small>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="shippingAddress" class="form-label">
+                                        <strong>Địa chỉ giao hàng <span class="text-danger">*</span></strong>
+                                    </label>
+                                    <textarea id="shippingAddress" 
+                                              name="shippingAddress" 
+                                              class="form-control form-control-lg" 
+                                              rows="3"
+                                              placeholder="Nhập địa chỉ giao hàng đầy đủ"
+                                              required
+                                              th:text="${shippingAddress}"></textarea>
+                                    <small class="form-text text-muted">Vui lòng nhập địa chỉ chi tiết (số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố)</small>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-check-circle"></i> Xác nhận đặt hàng
+                                    </button>
+                                    <a th:href="@{/cart}" class="btn btn-secondary btn-lg">
+                                        <i class="bi bi-arrow-left"></i> Quay lại giỏ hàng
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tóm tắt đơn hàng -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm sticky-top" style="top: 20px;">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">
+                                <i class="bi bi-cart-check"></i> Đơn hàng của bạn
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h6>Sản phẩm:</h6>
+                                <div class="border rounded p-2" style="max-height: 300px; overflow-y: auto;">
+                                    <div th:each="item : ${cartItems}" class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+                                        <div class="flex-grow-1">
+                                            <small class="d-block fw-bold" th:text="${item.product.name}">Tên sản phẩm</small>
+                                            <small class="text-muted" th:text="'Số lượng: ' + ${item.quantity}">Số lượng</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <small class="text-danger fw-bold"
+                                                th:text="${#numbers.formatDecimal(item.getTotalPrice(), 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                                                0 ₫
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tổng số lượng:</span>
+                                <strong th:text="${totalItems}">0</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="fs-5">Tổng tiền:</span>
+                                <span class="fs-4 fw-bold text-danger"
+                                    th:text="${#numbers.formatDecimal(totalPrice, 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                                    0 ₫
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
+

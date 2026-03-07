@@ -1,7 +1,7 @@
-package com.example.demo.service;
+package LeThanhDo_2280600690.demo.service;
 
-import com.example.demo.model.Category;
-import com.example.demo.repository.CategoryRepository;
+import LeThanhDo_2280600690.demo.model.Category;
+import LeThanhDo_2280600690.demo.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -71,3 +71,4 @@ public class CategoryService {
         categoryRepository.deleteById(id);
     }
 }
+

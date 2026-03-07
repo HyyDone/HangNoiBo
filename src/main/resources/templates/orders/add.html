@@ -9,16 +9,100 @@
 <body>
     <section layout:fragment="content">
         <h1 class="mb-4">Tạo đơn hàng mới</h1>
+
+        <div th:if="${error}" class="alert alert-danger" role="alert">
+            <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
+        </div>
+
         <form th:action="@{/orders/add}" th:object="${order}" method="post" class="card p-4 shadow-sm">
-            <div class="mb-3">
-                <label for="customerName" class="form-label">Tên khách hàng:</label>
+            <div class="mb-4">
+                <label for="customerName" class="form-label">
+                    <strong>Tên khách hàng <span class="text-danger">*</span></strong>
+                </label>
                 <input type="text" id="customerName" th:field="*{customerName}" class="form-control"
-                    placeholder="Nhập tên khách hàng" />
+                    placeholder="Nhập tên khách hàng" required />
                 <div class="text-danger" th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}"></div>
             </div>
 
-            <!-- Note: Complex order creation with line items typically requires JavaScript or a multi-step form. 
-                 For this demo, we'll keep it simple or user might need to implement OrderDetail logic later. -->
+            <div class="mb-3">
+                <label for="phone" class="form-label">
+                    <strong>Số điện thoại <span class="text-danger">*</span></strong>
+                </label>
+                <input type="tel" id="phone" th:field="*{phone}" class="form-control"
+                    placeholder="Nhập số điện thoại" required pattern="[0-9]{10,11}" />
+                <div class="text-danger" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                <small class="form-text text-muted">Ví dụ: 0901234567</small>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">
+                    <strong>Email <span class="text-danger">*</span></strong>
+                </label>
+                <input type="email" id="email" th:field="*{email}" class="form-control"
+                    placeholder="Nhập email" required />
+                <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                <small class="form-text text-muted">Ví dụ: example@email.com</small>
+            </div>
+
+            <div class="mb-3">
+                <label for="shippingAddress" class="form-label">
+                    <strong>Địa chỉ giao hàng <span class="text-danger">*</span></strong>
+                </label>
+                <textarea id="shippingAddress" th:field="*{shippingAddress}" class="form-control" rows="3"
+                    placeholder="Nhập địa chỉ giao hàng đầy đủ" required></textarea>
+                <div class="text-danger" th:if="${#fields.hasErrors('shippingAddress')}" th:errors="*{shippingAddress}"></div>
+                <small class="form-text text-muted">Vui lòng nhập địa chỉ chi tiết</small>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <strong>Chọn sản phẩm <span class="text-danger">*</span></strong>
+                </label>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="50">Chọn</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Giá</th>
+                                <th width="150">Số lượng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="product, iterStat : ${products}">
+                                <td class="text-center">
+                                    <input type="checkbox" 
+                                           th:name="productIds" 
+                                           th:value="${product.id}"
+                                           class="form-check-input product-checkbox"
+                                           onchange="toggleQuantityInput(this, 'quantity-' + ${product.id})">
+                                </td>
+                                <td th:text="${product.name}">Tên sản phẩm</td>
+                                <td>
+                                    <span class="text-danger fw-bold"
+                                        th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                                        0 ₫
+                                    </span>
+                                </td>
+                                <td>
+                                    <input type="number" 
+                                           th:id="'quantity-' + ${product.id}"
+                                           th:name="quantities"
+                                           class="form-control quantity-input" 
+                                           min="1" 
+                                           value="1"
+                                           disabled
+                                           style="display: none;">
+                                </td>
+                            </tr>
+                            <tr th:if="${products.empty}">
+                                <td colspan="4" class="text-center text-muted">Chưa có sản phẩm nào</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <small class="form-text text-muted">Vui lòng chọn ít nhất một sản phẩm</small>
+            </div>
 
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary">Lưu đơn hàng</button>
@@ -26,6 +110,41 @@
             </div>
         </form>
     </section>
+
+    <script>
+        function toggleQuantityInput(checkbox, quantityId) {
+            const quantityInput = document.getElementById(quantityId);
+            if (checkbox.checked) {
+                quantityInput.style.display = 'block';
+                quantityInput.disabled = false;
+                quantityInput.required = true;
+            } else {
+                quantityInput.style.display = 'none';
+                quantityInput.disabled = true;
+                quantityInput.required = false;
+                quantityInput.value = 1;
+            }
+        }
+
+        // Xử lý submit form - chỉ gửi các sản phẩm đã chọn
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const checkboxes = document.querySelectorAll('.product-checkbox:checked');
+            if (checkboxes.length === 0) {
+                e.preventDefault();
+                alert('Vui lòng chọn ít nhất một sản phẩm!');
+                return false;
+            }
+
+            // Chỉ gửi các input quantity của sản phẩm đã chọn
+            const allQuantityInputs = document.querySelectorAll('.quantity-input');
+            allQuantityInputs.forEach(input => {
+                if (input.disabled || input.style.display === 'none') {
+                    input.disabled = true;
+                    input.removeAttribute('name');
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>

@@ -1,9 +1,10 @@
-package com.example.demo.repository;
+package LeThanhDo_2280600690.demo.repository;
 
-import com.example.demo.model.Product;
+import LeThanhDo_2280600690.demo.model.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
 }
+

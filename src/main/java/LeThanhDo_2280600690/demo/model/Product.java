@@ -1,4 +1,4 @@
-package com.example.demo.model;
+package LeThanhDo_2280600690.demo.model;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -20,3 +20,4 @@ public class Product {
     @JoinColumn(name = "category_id")
     private Category category;
 }
+

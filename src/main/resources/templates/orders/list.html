@@ -19,6 +19,8 @@
                     <tr>
                         <th>ID</th>
                         <th>Khách hàng</th>
+                        <th>Số lượng SP</th>
+                        <th>Tổng tiền</th>
                         <th>Chi tiết</th>
                         <th>Hành động</th>
                     </tr>
@@ -28,17 +30,34 @@
                         <td th:text="${order.id}">1</td>
                         <td th:text="${order.customerName}">Nguyễn Văn A</td>
                         <td>
-                            <a th:href="@{/orders/detail/{id}(id=${order.id})}"
-                                class="btn btn-info btn-sm text-white">Xem chi tiết</a>
+                            <span class="badge bg-info" th:text="${order.getTotalItems()}">0</span>
                         </td>
                         <td>
-                            <a th:href="@{/orders/edit/{id}(id=${order.id})}" class="btn btn-warning btn-sm">Sửa</a>
+                            <span class="text-danger fw-bold"
+                                th:text="${#numbers.formatDecimal(order.getTotalPrice(), 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                                0 ₫
+                            </span>
+                        </td>
+                        <td>
+                            <a th:href="@{/orders/detail/{id}(id=${order.id})}"
+                                class="btn btn-info btn-sm text-white">
+                                <i class="bi bi-eye"></i> Xem chi tiết
+                            </a>
+                        </td>
+                        <td>
+                            <a th:href="@{/orders/edit/{id}(id=${order.id})}" class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil"></i> Sửa
+                            </a>
                             <a th:href="@{/orders/delete/{id}(id=${order.id})}" class="btn btn-danger btn-sm"
-                                onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+                                onclick="return confirm('Bạn có chắc muốn xóa?')">
+                                <i class="bi bi-trash"></i> Xóa
+                            </a>
                         </td>
                     </tr>
                     <tr th:if="${orders.empty}">
-                        <td colspan="4" class="text-center">Chưa có đơn hàng nào.</td>
+                        <td colspan="6" class="text-center text-muted">
+                            <i class="bi bi-inbox"></i> Chưa có đơn hàng nào.
+                        </td>
                     </tr>
                 </tbody>
             </table>

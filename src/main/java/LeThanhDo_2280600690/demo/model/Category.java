@@ -1,4 +1,4 @@
-package com.example.demo.model;
+package LeThanhDo_2280600690.demo.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -17,3 +17,4 @@ public class Category {
     @NotBlank(message = "Tên là bắt buộc")
     private String name;
 }
+

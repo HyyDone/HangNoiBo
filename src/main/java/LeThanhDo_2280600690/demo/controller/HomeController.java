@@ -1,7 +1,7 @@
-package com.example.demo.controller;
+package LeThanhDo_2280600690.demo.controller;
 
-import com.example.demo.repository.ProductRepository;
-import com.example.demo.service.CategoryService;
+import LeThanhDo_2280600690.demo.repository.ProductRepository;
+import LeThanhDo_2280600690.demo.service.CategoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -25,3 +25,4 @@ public class HomeController {
         return "home";
     }
 }
+

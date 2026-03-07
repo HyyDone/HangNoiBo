@@ -24,10 +24,17 @@
                         <p class="card-text text-truncate" th:text="${product.description}">Mô tả</p>
                     </div>
                     <div class="card-footer bg-transparent border-top-0">
-                        <div class="d-flex justify-content-between">
-                            <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-warning btn-sm">Sửa</a>
-                            <a th:href="@{/products/delete/{id}(id=${product.id})}" class="btn btn-danger btn-sm"
-                                onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+                        <div class="d-flex flex-column gap-2">
+                            <form th:action="@{/cart/add/{id}(id=${product.id})}" method="post" class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-cart-plus"></i> Thêm vào giỏ hàng
+                                </button>
+                            </form>
+                            <div class="d-flex justify-content-between">
+                                <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-warning btn-sm">Sửa</a>
+                                <a th:href="@{/products/delete/{id}(id=${product.id})}" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+                            </div>
                         </div>
                     </div>
                 </div>

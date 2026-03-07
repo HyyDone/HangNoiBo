@@ -1,8 +1,8 @@
-package com.example.demo.controller;
+package LeThanhDo_2280600690.demo.controller;
 
-import com.example.demo.model.Product;
-import com.example.demo.repository.ProductRepository;
-import com.example.demo.repository.CategoryRepository;
+import LeThanhDo_2280600690.demo.model.Product;
+import LeThanhDo_2280600690.demo.repository.ProductRepository;
+import LeThanhDo_2280600690.demo.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -72,3 +72,4 @@ public class ProductController {
         return "redirect:/products";
     }
 }
+

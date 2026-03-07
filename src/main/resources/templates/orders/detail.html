@@ -12,45 +12,107 @@
 
         <div class="card shadow-sm mb-4">
             <div class="card-header bg-warning">
-                Thông tin khách hàng
+                <h5 class="mb-0">
+                    <i class="bi bi-person"></i> Thông tin khách hàng
+                </h5>
             </div>
             <div class="card-body">
-                <h5 class="card-title" th:text="${order.customerName}">Tên Khách Hàng</h5>
-                <!-- Add other fields if Order has them -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-person-fill"></i> Tên khách hàng:</strong>
+                        <p class="mb-0" th:text="${order.customerName}">Tên Khách Hàng</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-telephone-fill"></i> Số điện thoại:</strong>
+                        <p class="mb-0" th:text="${order.phone != null and !order.phone.isEmpty() ? order.phone : 'Chưa cập nhật'}">0123456789</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-envelope-fill"></i> Email:</strong>
+                        <p class="mb-0" th:text="${order.email != null and !order.email.isEmpty() ? order.email : 'Chưa cập nhật'}">email@example.com</p>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <strong><i class="bi bi-geo-alt-fill"></i> Địa chỉ giao hàng:</strong>
+                        <p class="mb-0" th:text="${order.shippingAddress != null and !order.shippingAddress.isEmpty() ? order.shippingAddress : 'Chưa cập nhật'}">Địa chỉ</p>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <h3 class="mb-3">Danh sách sản phẩm</h3>
-        <div class="table-responsive bg-white shadow-sm p-4 rounded">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Sản phẩm</th>
-                        <th>Số lượng</th>
-                        <th>Giá</th>
-                        <th>Thành tiền</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="detail : ${order.orderDetails}">
-                        <td th:text="${detail.product.name}">Iphone 15</td>
-                        <td th:text="${detail.quantity}">1</td>
-                        <td th:text="${#numbers.formatDecimal(detail.product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
-                            20.000.000</td>
-                        <!-- Assuming simple calculation here or logic in getter -->
-                        <td
-                            th:text="${#numbers.formatDecimal(detail.quantity * detail.product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
-                            20.000.000</td>
-                    </tr>
-                    <tr th:if="${#lists.isEmpty(order.orderDetails)}">
-                        <td colspan="4" class="text-center">Không có sản phẩm trong đơn hàng này.</td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="row">
+            <div class="col-md-8">
+                <h3 class="mb-3">Danh sách sản phẩm</h3>
+                <div class="table-responsive bg-white shadow-sm p-4 rounded">
+                    <table class="table">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Số lượng</th>
+                                <th>Đơn giá</th>
+                                <th>Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="detail : ${order.orderDetails}">
+                                <td>
+                                    <strong th:text="${detail.product.name}">Iphone 15</strong>
+                                    <br>
+                                    <small class="text-muted" th:text="${detail.product.description}">Mô tả</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary" th:text="${detail.quantity}">1</span>
+                                </td>
+                                <td>
+                                    <span class="text-danger fw-bold"
+                                        th:text="${#numbers.formatDecimal(detail.product.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                                        0 ₫
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="text-danger fw-bold"
+                                        th:text="${#numbers.formatDecimal(detail.getTotalPrice(), 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                                        0 ₫
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(order.orderDetails)}">
+                                <td colspan="4" class="text-center text-muted">
+                                    <i class="bi bi-inbox"></i> Không có sản phẩm trong đơn hàng này.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm sticky-top" style="top: 20px;">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-receipt"></i> Tóm tắt đơn hàng
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tổng số lượng:</span>
+                            <strong th:text="${order.getTotalItems()}">0</strong>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="fs-5">Tổng tiền:</span>
+                            <span class="fs-4 fw-bold text-danger"
+                                th:text="${#numbers.formatDecimal(order.getTotalPrice(), 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                                0 ₫
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="mt-3">
-            <a th:href="@{/orders}" class="btn btn-secondary">Quay lại danh sách</a>
+            <a th:href="@{/orders}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Quay lại danh sách
+            </a>
         </div>
     </section>
 </body>
